@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "AI Authenticity Checker",
+  "version": "1.0",
+  "description": "Adds a verify button on ChatGPT, Gemini, and Claude to check AI response authenticity.",
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+  "default_popup": "popup.html",
+  "default_title": "AI Authenticity Checker",
+  "default_icon": {
+    "48": "icons/icon48.png"
+  }
+},
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://*/*", "http://*/*"]
+}
